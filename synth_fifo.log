@@ -1462,6 +1462,6 @@ Found and reported 0 problems.
      SB_LUT4                       174
 
 Warnings: 1 unique messages, 1 total
-End of script. Logfile hash: f6f5b2b609, CPU: user 0.34s system 0.01s, MEM: 30.34 MB peak
+End of script. Logfile hash: f6f5b2b609, CPU: user 0.33s system 0.00s, MEM: 30.73 MB peak
 Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
-Time spent: 45% 21x read_verilog (0 sec), 9% 1x abc9_exe (0 sec), ...
+Time spent: 46% 21x read_verilog (0 sec), 10% 1x abc9_exe (0 sec), ...

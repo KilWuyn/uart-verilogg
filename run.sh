@@ -11,3 +11,5 @@ iverilog -g2012 -o sim_real.out -Puart_loopback_tb.CLKS_PER_BIT=434 -Puart_loopb
 vvp sim_real.out
 iverilog -g2012 -o sim_fifo.out src/fifo.v tb/fifo_tb.v
 vvp sim_fifo.out
+iverilog -g2012 -o sim_fifo.out src/fifo.v tb/fifo_tb.v
+vvp sim_fifo.out
