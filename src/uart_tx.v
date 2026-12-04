@@ -12,7 +12,7 @@ module uart_tx #(
     localparam IDLE = 2'd0, START = 2'd1, DATA = 2'd2, STOP = 2'd3;
 
     reg [1:0]  state;
-    reg [15:0] clk_cnt;
+    reg [$clog2(CLKS_PER_BIT)-1:0] clk_cnt;
     reg [2:0]  bit_idx;
     reg [7:0]  shreg;
 

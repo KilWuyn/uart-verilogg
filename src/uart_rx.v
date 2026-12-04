@@ -18,7 +18,7 @@ module uart_rx #(
     end
 
     reg [1:0]  state;
-    reg [15:0] clk_cnt;
+    reg [$clog2(CLKS_PER_BIT)-1:0] clk_cnt;
     reg [2:0]  bit_idx;
     reg [7:0]  shreg;
 
