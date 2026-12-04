@@ -39,6 +39,7 @@ Ket luan: RX nhan dung khi lech trong khoang -5% den +5% (do phan giai 1%).
   thi doc nham sang stop bit).
 - Phia RX nhanh: gioi han boi stop bit (lay mau o ~9,5 bit, som hon bit thu 9
   thi roi nguoc vao bit 7 va bao frame_error).
+
 Ly thuyet: 0,5 / 9,5 ~ 5,3%. Thach anh thuc te lech duoi 1% moi dau nen con
 du dia lon.
 
@@ -54,6 +55,7 @@ Chay lai: iverilog -g2012 -o sim_real.out -Puart_loopback_tb.CLKS_PER_BIT=434 -P
 ## Bao cao tai nguyen (Yosys 0.52, iCE40, CLKS_PER_BIT=434)
 
 Lenh: yosys -p "read_verilog src/uart_tx.v; synth_ice40 -top uart_tx; stat"
+
 Lint: verilator --lint-only -Wall (khong co warning)
 
 | Module | Phien ban | SB_LUT4 | Flip-flop | SB_CARRY | Tong cell |
