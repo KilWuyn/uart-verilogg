@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 module uart_loopback_tb;
-    localparam CLKS_PER_BIT = 16;
-    localparam CLK_PERIOD   = 10;
+    parameter CLKS_PER_BIT = 16;
+    parameter CLK_PERIOD   = 10;
 
     reg clk = 0, rst_n = 0, tx_start = 0;
     reg [7:0] tx_data = 0;

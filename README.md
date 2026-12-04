@@ -35,3 +35,11 @@ Ly thuyet: 0,5 / 9,5 ~ 5,3%. Thach anh thuc te lech duoi 1% moi dau nen con
 du dia lon.
 
 Chay lai: `./sweep_baud.sh 93 94 95 96 104 105 106 107` (ket qua trong baud_fine.txt)
+
+## Chay voi tham so thuc te
+
+CLKS_PER_BIT = 434 (clock 50 MHz, 115200 baud, 8N1): loopback PASS, 25 byte.
+Start bit tren waveform ~8680 ns, khop ly thuyet 1/115200 = 8680,6 ns (sai so ~0,007%).
+Thoi gian mo phong 2,17 ms / 25 byte = ~86,9 us/byte = 10 bit x 8,68 us.
+
+Chay lai: iverilog -g2012 -o sim_real.out -Puart_loopback_tb.CLKS_PER_BIT=434 -Puart_loopback_tb.CLK_PERIOD=20 src/uart_tx.v src/uart_rx.v tb/uart_loopback_tb.v && vvp sim_real.out
