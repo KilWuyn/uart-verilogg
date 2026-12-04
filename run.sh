@@ -13,3 +13,5 @@ iverilog -g2012 -o sim_fifo.out src/fifo.v tb/fifo_tb.v
 vvp sim_fifo.out
 iverilog -g2012 -o sim_fifo.out src/fifo.v tb/fifo_tb.v
 vvp sim_fifo.out
+iverilog -g2012 -o sim_echo.out src/uart_tx.v src/uart_rx.v src/fifo.v src/uart_echo.v tb/uart_echo_tb.v
+vvp sim_echo.out

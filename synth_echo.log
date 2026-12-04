@@ -1,0 +1,1940 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog src/uart_tx.v src/uart_rx.v src/fifo.v src/uart_echo.v; synth_ice40 -top uart_echo; stat' --
+
+1. Executing Verilog-2005 frontend: src/uart_tx.v
+Parsing Verilog input from `src/uart_tx.v' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: src/uart_rx.v
+Parsing Verilog input from `src/uart_rx.v' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: src/fifo.v
+Parsing Verilog input from `src/fifo.v' to AST representation.
+Generating RTLIL representation for module `\fifo'.
+Warning: Replacing memory \mem with list of registers. See src/fifo.v:27
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: src/uart_echo.v
+Parsing Verilog input from `src/uart_echo.v' to AST representation.
+Generating RTLIL representation for module `\uart_echo'.
+Successfully finished Verilog frontend.
+
+5. Executing SYNTH_ICE40 pass.
+
+5.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+5.2. Executing HIERARCHY pass (managing design hierarchy).
+
+5.2.1. Analyzing design hierarchy..
+Top module:  \uart_echo
+Used module:     \uart_tx
+Used module:     \fifo
+Used module:     \uart_rx
+Parameter \CLKS_PER_BIT = 434
+
+5.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_tx'.
+Parameter \CLKS_PER_BIT = 434
+Generating RTLIL representation for module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010'.
+Parameter \WIDTH = 8
+Parameter \DEPTH_LOG2 = 4
+
+5.2.3. Executing AST frontend in derive mode using pre-parsed AST for module `\fifo'.
+Parameter \WIDTH = 8
+Parameter \DEPTH_LOG2 = 4
+Generating RTLIL representation for module `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo'.
+Warning: Replacing memory \mem with list of registers. See src/fifo.v:27
+Parameter \CLKS_PER_BIT = 434
+
+5.2.4. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Parameter \CLKS_PER_BIT = 434
+Generating RTLIL representation for module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010'.
+
+5.2.5. Analyzing design hierarchy..
+Top module:  \uart_echo
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010
+Used module:     $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010
+
+5.2.6. Analyzing design hierarchy..
+Top module:  \uart_echo
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010
+Used module:     $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010
+Removing unused module `\fifo'.
+Removing unused module `\uart_rx'.
+Removing unused module `\uart_tx'.
+Removed 3 unused modules.
+
+5.3. Executing PROC pass (convert processes to netlists).
+
+5.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$313 in module SB_DFFNES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$306 in module SB_DFFNESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$302 in module SB_DFFNER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$295 in module SB_DFFNESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$292 in module SB_DFFNS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$289 in module SB_DFFNSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$286 in module SB_DFFNR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$283 in module SB_DFFNSR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$275 in module SB_DFFES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$268 in module SB_DFFESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$264 in module SB_DFFER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$257 in module SB_DFFESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$254 in module SB_DFFS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$251 in module SB_DFFSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$248 in module SB_DFFR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$245 in module SB_DFFSR.
+Removed 1 dead cases from process $proc$src/uart_rx.v:25$492 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+Marked 7 switch rules as full_case in process $proc$src/uart_rx.v:25$492 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+Marked 1 switch rules as full_case in process $proc$src/uart_rx.v:15$489 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+Removed 1 dead cases from process $proc$src/fifo.v:0$485 in module $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.
+Marked 1 switch rules as full_case in process $proc$src/fifo.v:0$485 in module $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.
+Marked 3 switch rules as full_case in process $proc$src/fifo.v:22$471 in module $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.
+Marked 6 switch rules as full_case in process $proc$src/uart_tx.v:21$454 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+Removed a total of 2 dead cases.
+
+5.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 14 redundant assignments.
+Promoted 28 assignments to connections.
+
+5.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$316'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$312'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$305'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$301'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$294'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$291'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$288'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$285'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$282'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$280'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$278'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$274'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$267'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$263'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$256'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$253'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$250'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$247'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$244'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$242'.
+  Set init value: \Q = 1'0
+
+5.3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \S in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$313'.
+Found async reset \R in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$302'.
+Found async reset \S in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$292'.
+Found async reset \R in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$286'.
+Found async reset \S in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$275'.
+Found async reset \R in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$264'.
+Found async reset \S in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$254'.
+Found async reset \R in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$248'.
+Found async reset \rst_n in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+Found async reset \rst_n in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:15$489'.
+Found async reset \rst_n in `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+Found async reset \rst_n in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+
+5.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~35 debug messages>
+
+5.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$316'.
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$313'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$312'.
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$306'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$305'.
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$302'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$301'.
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$295'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$294'.
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$292'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$291'.
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$289'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$288'.
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$286'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$285'.
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$283'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$282'.
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$281'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$280'.
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$279'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$278'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$275'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$274'.
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$268'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$267'.
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$264'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$263'.
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$257'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$256'.
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$254'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$253'.
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$251'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$250'.
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$248'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$247'.
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$245'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$244'.
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$243'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$242'.
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$241'.
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+     1/12: $3$lookahead\shreg$491[7:0]$506
+     2/12: $3$bitselwrite$pos$src/uart_rx.v:47$488[2:0]$505
+     3/12: $2$lookahead\shreg$491[7:0]$499
+     4/12: $2$bitselwrite$pos$src/uart_rx.v:47$488[2:0]$498
+     5/12: $1$lookahead\shreg$491[7:0]$497
+     6/12: $1$bitselwrite$pos$src/uart_rx.v:47$488[2:0]$496
+     7/12: $0\rx_valid[0:0]
+     8/12: $0\frame_error[0:0]
+     9/12: $0\rx_data[7:0]
+    10/12: $0\bit_idx[2:0]
+    11/12: $0\clk_cnt[8:0]
+    12/12: $0\state[1:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:15$489'.
+     1/2: $0\rx_ff2[0:0]
+     2/2: $0\rx_ff1[0:0]
+Creating decoders for process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:0$485'.
+     1/1: $1$mem2reg_rd$\mem$src/fifo.v:20$465_DATA[7:0]$487
+Creating decoders for process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+     1/22: $2$mem2reg_wr$\mem$src/fifo.v:27$466_ADDR[3:0]$479
+     2/22: $2$mem2reg_wr$\mem$src/fifo.v:27$466_DATA[7:0]$480
+     3/22: $1$mem2reg_wr$\mem$src/fifo.v:27$466_DATA[7:0]$476
+     4/22: $1$mem2reg_wr$\mem$src/fifo.v:27$466_ADDR[3:0]$475
+     5/22: $0\mem[15][7:0]
+     6/22: $0\mem[14][7:0]
+     7/22: $0\mem[13][7:0]
+     8/22: $0\mem[12][7:0]
+     9/22: $0\mem[11][7:0]
+    10/22: $0\mem[10][7:0]
+    11/22: $0\mem[9][7:0]
+    12/22: $0\mem[8][7:0]
+    13/22: $0\mem[7][7:0]
+    14/22: $0\mem[6][7:0]
+    15/22: $0\mem[5][7:0]
+    16/22: $0\mem[4][7:0]
+    17/22: $0\mem[3][7:0]
+    18/22: $0\mem[2][7:0]
+    19/22: $0\mem[1][7:0]
+    20/22: $0\mem[0][7:0]
+    21/22: $0\rd_ptr[4:0]
+    22/22: $0\wr_ptr[4:0]
+Creating decoders for process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+     1/6: $0\clk_cnt[8:0]
+     2/6: $0\tx[0:0]
+     3/6: $0\tx_done[0:0]
+     4/6: $0\shreg[7:0]
+     5/6: $0\bit_idx[2:0]
+     6/6: $0\state[1:0]
+
+5.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$mem2reg_rd$\mem$src/fifo.v:20$465_DATA' from process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:0$485'.
+
+5.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\SB_DFFNES.\Q' using process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$313'.
+  created $adff cell `$procdff$940' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESS.\Q' using process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$306'.
+  created $dff cell `$procdff$941' with negative edge clock.
+Creating register for signal `\SB_DFFNER.\Q' using process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$302'.
+  created $adff cell `$procdff$944' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESR.\Q' using process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$295'.
+  created $dff cell `$procdff$945' with negative edge clock.
+Creating register for signal `\SB_DFFNS.\Q' using process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$292'.
+  created $adff cell `$procdff$948' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSS.\Q' using process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$289'.
+  created $dff cell `$procdff$949' with negative edge clock.
+Creating register for signal `\SB_DFFNR.\Q' using process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$286'.
+  created $adff cell `$procdff$952' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSR.\Q' using process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$283'.
+  created $dff cell `$procdff$953' with negative edge clock.
+Creating register for signal `\SB_DFFNE.\Q' using process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$281'.
+  created $dff cell `$procdff$954' with negative edge clock.
+Creating register for signal `\SB_DFFN.\Q' using process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$279'.
+  created $dff cell `$procdff$955' with negative edge clock.
+Creating register for signal `\SB_DFFES.\Q' using process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$275'.
+  created $adff cell `$procdff$958' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESS.\Q' using process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$268'.
+  created $dff cell `$procdff$959' with positive edge clock.
+Creating register for signal `\SB_DFFER.\Q' using process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$264'.
+  created $adff cell `$procdff$962' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESR.\Q' using process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$257'.
+  created $dff cell `$procdff$963' with positive edge clock.
+Creating register for signal `\SB_DFFS.\Q' using process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$254'.
+  created $adff cell `$procdff$966' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSS.\Q' using process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$251'.
+  created $dff cell `$procdff$967' with positive edge clock.
+Creating register for signal `\SB_DFFR.\Q' using process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$248'.
+  created $adff cell `$procdff$970' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSR.\Q' using process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$245'.
+  created $dff cell `$procdff$971' with positive edge clock.
+Creating register for signal `\SB_DFFE.\Q' using process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$243'.
+  created $dff cell `$procdff$972' with positive edge clock.
+Creating register for signal `\SB_DFF.\Q' using process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$241'.
+  created $dff cell `$procdff$973' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\state' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$978' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\clk_cnt' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$983' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\bit_idx' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$988' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\shreg' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$993' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\rx_data' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$998' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\rx_valid' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$1003' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\frame_error' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$1008' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$bitselwrite$pos$src/uart_rx.v:47$488' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$1013' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$lookahead\shreg$491' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+  created $adff cell `$procdff$1018' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\rx_ff1' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:15$489'.
+  created $adff cell `$procdff$1023' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\rx_ff2' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:15$489'.
+  created $adff cell `$procdff$1028' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\wr_ptr' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $adff cell `$procdff$1033' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\rd_ptr' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $adff cell `$procdff$1038' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[0]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1045' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[1]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1052' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[2]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1059' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[3]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1066' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[4]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1073' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[5]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1080' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[6]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1087' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[7]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1094' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[8]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1101' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[9]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1108' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[10]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1115' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[11]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1122' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[12]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1129' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[13]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1136' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[14]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1143' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.\mem[15]' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $dff cell `$procdff$1150' with positive edge clock.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$mem2reg_wr$\mem$src/fifo.v:27$466_ADDR' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $adff cell `$procdff$1155' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$mem2reg_wr$\mem$src/fifo.v:27$466_DATA' using process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+  created $adff cell `$procdff$1160' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\tx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+  created $adff cell `$procdff$1165' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\tx_done' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+  created $adff cell `$procdff$1170' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\state' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+  created $adff cell `$procdff$1175' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\clk_cnt' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+  created $adff cell `$procdff$1180' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\bit_idx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+  created $adff cell `$procdff$1185' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.\shreg' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+  created $adff cell `$procdff$1190' with positive edge clock and positive level reset.
+
+5.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$316'.
+Found and cleaned up 1 empty switch in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$313'.
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$313'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$312'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$306'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$306'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$305'.
+Found and cleaned up 1 empty switch in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$302'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$302'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$301'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$295'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$295'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$294'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$292'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$291'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$289'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$289'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$288'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$286'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$285'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$283'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$283'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$282'.
+Found and cleaned up 1 empty switch in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$281'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$281'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$280'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$279'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$278'.
+Found and cleaned up 1 empty switch in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$275'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$275'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$274'.
+Found and cleaned up 2 empty switches in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$268'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$268'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$267'.
+Found and cleaned up 1 empty switch in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$264'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$264'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$263'.
+Found and cleaned up 2 empty switches in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$257'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$257'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$256'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$254'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$253'.
+Found and cleaned up 1 empty switch in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$251'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$251'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$250'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$248'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$247'.
+Found and cleaned up 1 empty switch in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$245'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$245'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$244'.
+Found and cleaned up 1 empty switch in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$243'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$243'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$242'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$241'.
+Found and cleaned up 7 empty switches in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:25$492'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_rx.v:15$489'.
+Found and cleaned up 1 empty switch in `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:0$485'.
+Removing empty process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:0$485'.
+Found and cleaned up 3 empty switches in `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+Removing empty process `$paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.$proc$src/fifo.v:22$471'.
+Found and cleaned up 6 empty switches in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+Removing empty process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.$proc$src/uart_tx.v:21$454'.
+Cleaned up 35 empty switches.
+
+5.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+<suppressed ~33 debug messages>
+Optimizing module $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.
+<suppressed ~42 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+<suppressed ~18 debug messages>
+
+5.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+Deleting now unused module $paramod$6f3f456d4e09db15c866a5ff5e8befb1578cb77a\fifo.
+Deleting now unused module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000000000110110010.
+<suppressed ~3 debug messages>
+
+5.5. Executing TRIBUF pass.
+
+5.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+5.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 61 unused cells and 203 unused wires.
+<suppressed ~62 debug messages>
+
+5.9. Executing CHECK pass (checking for obvious problems).
+Checking module uart_echo...
+Found and reported 0 problems.
+
+5.10. Executing OPT pass (performing simple optimizations).
+
+5.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+5.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\u_rx.$procmux$568.
+Removed 1 multiplexer ports.
+<suppressed ~30 debug messages>
+
+5.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+    New ctrl vector for $pmux cell $flatten\u_rx.$procmux$576: { $flatten\u_rx.$procmux$569_CMP $auto$opt_reduce.cc:137:opt_pmux$1195 }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$892: { $flatten\u_tx.$procmux$890_CMP $flatten\u_tx.$procmux$886_CMP $auto$opt_reduce.cc:137:opt_pmux$1197 }
+  Optimizing cells in module \uart_echo.
+Performed a total of 2 changes.
+
+5.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+5.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 0 unused cells and 40 unused wires.
+<suppressed ~3 debug messages>
+
+5.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+5.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+    New ctrl vector for $pmux cell $flatten\u_rx.$procmux$614: { $flatten\u_rx.$procmux$580_CMP $flatten\u_rx.$procmux$579_CMP $auto$opt_reduce.cc:137:opt_pmux$1199 }
+    New ctrl vector for $pmux cell $flatten\u_tx.$procmux$881: { $flatten\u_tx.$procmux$891_CMP $auto$opt_reduce.cc:137:opt_pmux$1201 }
+  Optimizing cells in module \uart_echo.
+Performed a total of 2 changes.
+
+5.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+5.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.10.23. Finished OPT passes. (There is nothing left to do.)
+
+5.11. Executing FSM pass (extract and optimize FSM).
+
+5.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register uart_echo.u_rx.state.
+Not marking uart_echo.u_tx.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+5.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\u_rx.state' from module `\uart_echo'.
+  found $adff cell for state register: $flatten\u_rx.$procdff$978
+  root of input selection tree: $flatten\u_rx.$0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $flatten\u_rx.$procmux$577_CMP
+  found ctrl input: $flatten\u_rx.$procmux$569_CMP
+  found ctrl input: $flatten\u_rx.$procmux$579_CMP
+  found ctrl input: $flatten\u_rx.$procmux$580_CMP
+  found ctrl input: $flatten\u_rx.$eq$src/uart_rx.v:45$504_Y
+  found ctrl input: $flatten\u_rx.$eq$src/uart_rx.v:48$514_Y
+  found state code: 2'11
+  found ctrl input: $flatten\u_rx.$eq$src/uart_rx.v:38$501_Y
+  found ctrl input: \u_rx.rx_ff2
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $flatten\u_rx.$procmux$580_CMP
+  found ctrl output: $flatten\u_rx.$procmux$579_CMP
+  found ctrl output: $flatten\u_rx.$procmux$577_CMP
+  found ctrl output: $flatten\u_rx.$procmux$569_CMP
+  ctrl inputs: { \u_rx.rx_ff2 $flatten\u_rx.$eq$src/uart_rx.v:38$501_Y $flatten\u_rx.$eq$src/uart_rx.v:45$504_Y $flatten\u_rx.$eq$src/uart_rx.v:48$514_Y }
+  ctrl outputs: { $flatten\u_rx.$0\state[1:0] $flatten\u_rx.$procmux$569_CMP $flatten\u_rx.$procmux$577_CMP $flatten\u_rx.$procmux$579_CMP $flatten\u_rx.$procmux$580_CMP }
+  transition:       2'00 4'0--- ->       2'01 6'010001
+  transition:       2'00 4'1--- ->       2'00 6'000001
+  transition:       2'10 4'--0- ->       2'10 6'101000
+  transition:       2'10 4'--10 ->       2'10 6'101000
+  transition:       2'10 4'--11 ->       2'11 6'111000
+  transition:       2'01 4'-0-- ->       2'01 6'010010
+  transition:       2'01 4'01-- ->       2'10 6'100010
+  transition:       2'01 4'11-- ->       2'00 6'000010
+  transition:       2'11 4'--0- ->       2'11 6'110100
+  transition:       2'11 4'--1- ->       2'00 6'000100
+
+5.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$1202' from module `\uart_echo'.
+
+5.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 12 unused cells and 12 unused wires.
+<suppressed ~13 debug messages>
+
+5.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$1202' from module `\uart_echo'.
+  Removing unused output signal $flatten\u_rx.$0\state[1:0] [0].
+  Removing unused output signal $flatten\u_rx.$0\state[1:0] [1].
+
+5.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_rx.state$1202' from module `\uart_echo' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+5.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_rx.state$1202' from module `uart_echo':
+-------------------------------------
+
+  Information on FSM $fsm$\u_rx.state$1202 (\u_rx.state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: $flatten\u_rx.$eq$src/uart_rx.v:48$514_Y
+    1: $flatten\u_rx.$eq$src/uart_rx.v:45$504_Y
+    2: $flatten\u_rx.$eq$src/uart_rx.v:38$501_Y
+    3: \u_rx.rx_ff2
+
+  Output signals:
+    0: $flatten\u_rx.$procmux$580_CMP
+    1: $flatten\u_rx.$procmux$579_CMP
+    2: $flatten\u_rx.$procmux$577_CMP
+    3: $flatten\u_rx.$procmux$569_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'1---   ->     0 4'0001
+      1:     0 4'0---   ->     2 4'0001
+      2:     1 4'--10   ->     1 4'1000
+      3:     1 4'--0-   ->     1 4'1000
+      4:     1 4'--11   ->     3 4'1000
+      5:     2 4'11--   ->     0 4'0010
+      6:     2 4'01--   ->     1 4'0010
+      7:     2 4'-0--   ->     2 4'0010
+      8:     3 4'--1-   ->     0 4'0100
+      9:     3 4'--0-   ->     3 4'0100
+
+-------------------------------------
+
+5.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\u_rx.state$1202' from module `\uart_echo'.
+
+5.12. Executing OPT pass (performing simple optimizations).
+
+5.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+<suppressed ~6 debug messages>
+
+5.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+5.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+5.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_tx.$procdff$1190 ($adff) from module uart_echo (D = \u_tx.tx_data, Q = \u_tx.shreg).
+Adding EN signal on $flatten\u_tx.$procdff$1185 ($adff) from module uart_echo (D = $flatten\u_tx.$0\bit_idx[2:0], Q = \u_tx.bit_idx).
+Adding EN signal on $flatten\u_tx.$procdff$1175 ($adff) from module uart_echo (D = $flatten\u_tx.$0\state[1:0], Q = \u_tx.state).
+Adding EN signal on $flatten\u_rx.$procdff$998 ($adff) from module uart_echo (D = \u_rx.shreg, Q = \u_rx.rx_data).
+Adding EN signal on $flatten\u_rx.$procdff$993 ($adff) from module uart_echo (D = $flatten\u_rx.$0$lookahead\shreg$491[7:0]$494, Q = \u_rx.shreg).
+Adding EN signal on $flatten\u_rx.$procdff$988 ($adff) from module uart_echo (D = $flatten\u_rx.$0\bit_idx[2:0], Q = \u_rx.bit_idx).
+Adding EN signal on $flatten\u_rx.$procdff$983 ($adff) from module uart_echo (D = $flatten\u_rx.$0\clk_cnt[8:0], Q = \u_rx.clk_cnt).
+Adding EN signal on $flatten\u_rx.$procdff$1008 ($adff) from module uart_echo (D = $flatten\u_rx.$ne$src/uart_rx.v:58$518_Y, Q = \u_rx.frame_error).
+Adding EN signal on $flatten\u_fifo.$procdff$1150 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[15]).
+Adding EN signal on $flatten\u_fifo.$procdff$1143 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[14]).
+Adding EN signal on $flatten\u_fifo.$procdff$1136 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[13]).
+Adding EN signal on $flatten\u_fifo.$procdff$1129 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[12]).
+Adding EN signal on $flatten\u_fifo.$procdff$1122 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[11]).
+Adding EN signal on $flatten\u_fifo.$procdff$1115 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[10]).
+Adding EN signal on $flatten\u_fifo.$procdff$1108 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[9]).
+Adding EN signal on $flatten\u_fifo.$procdff$1101 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[8]).
+Adding EN signal on $flatten\u_fifo.$procdff$1094 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[7]).
+Adding EN signal on $flatten\u_fifo.$procdff$1087 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[6]).
+Adding EN signal on $flatten\u_fifo.$procdff$1080 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[5]).
+Adding EN signal on $flatten\u_fifo.$procdff$1073 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[4]).
+Adding EN signal on $flatten\u_fifo.$procdff$1066 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[3]).
+Adding EN signal on $flatten\u_fifo.$procdff$1059 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[2]).
+Adding EN signal on $flatten\u_fifo.$procdff$1052 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[1]).
+Adding EN signal on $flatten\u_fifo.$procdff$1045 ($dff) from module uart_echo (D = \u_rx.rx_data, Q = \u_fifo.mem[0]).
+Adding EN signal on $flatten\u_fifo.$procdff$1038 ($adff) from module uart_echo (D = $flatten\u_fifo.$add$src/fifo.v:30$484_Y, Q = \u_fifo.rd_ptr).
+Adding EN signal on $flatten\u_fifo.$procdff$1033 ($adff) from module uart_echo (D = $flatten\u_fifo.$add$src/fifo.v:28$481_Y, Q = \u_fifo.wr_ptr).
+
+5.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 56 unused cells and 67 unused wires.
+<suppressed ~57 debug messages>
+
+5.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+<suppressed ~5 debug messages>
+
+5.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+    New ctrl vector for $pmux cell $flatten\u_rx.$procmux$576: \u_rx.state [1]
+  Optimizing cells in module \uart_echo.
+Performed a total of 1 changes.
+
+5.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+5.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+5.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.12.23. Finished OPT passes. (There is nothing left to do.)
+
+5.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell uart_echo.$auto$fsm_map.cc:77:implement_pattern_cache$1234 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_echo.$auto$opt_dff.cc:195:make_patterns_logic$1288 ($ne).
+Removed top 31 bits (of 32) from port B of cell uart_echo.$flatten\u_rx.$add$src/uart_rx.v:50$515 ($add).
+Removed top 29 bits (of 32) from port Y of cell uart_echo.$flatten\u_rx.$add$src/uart_rx.v:50$515 ($add).
+Converting cell uart_echo.$flatten\u_rx.$neg$src/uart_rx.v:0$507 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell uart_echo.$flatten\u_rx.$neg$src/uart_rx.v:0$507 ($neg).
+Removed top 31 bits (of 32) from port B of cell uart_echo.$flatten\u_rx.$add$src/uart_rx.v:42$503 ($add).
+Removed top 23 bits (of 32) from port Y of cell uart_echo.$flatten\u_rx.$add$src/uart_rx.v:42$503 ($add).
+Removed top 1 bits (of 9) from port B of cell uart_echo.$flatten\u_rx.$eq$src/uart_rx.v:38$501 ($eq).
+Removed top 3 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$850_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$831_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$813_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$796_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$780_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$765_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$751_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$665_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$664_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$663_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$662_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$661_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$660_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell uart_echo.$flatten\u_fifo.$procmux$659_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_echo.$auto$opt_dff.cc:195:make_patterns_logic$1263 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_echo.$auto$opt_dff.cc:195:make_patterns_logic$1272 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_echo.$auto$opt_dff.cc:195:make_patterns_logic$1278 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_echo.$flatten\u_tx.$procmux$890_CMP0 ($eq).
+Removed top 31 bits (of 32) from port B of cell uart_echo.$flatten\u_tx.$add$src/uart_tx.v:47$461 ($add).
+Removed top 29 bits (of 32) from port Y of cell uart_echo.$flatten\u_tx.$add$src/uart_tx.v:47$461 ($add).
+Removed top 31 bits (of 32) from port B of cell uart_echo.$flatten\u_tx.$add$src/uart_tx.v:39$457 ($add).
+Removed top 23 bits (of 32) from port Y of cell uart_echo.$flatten\u_tx.$add$src/uart_tx.v:39$457 ($add).
+Removed top 23 bits (of 32) from wire uart_echo.$flatten\u_rx.$add$src/uart_rx.v:42$503_Y.
+Removed top 29 bits (of 32) from wire uart_echo.$flatten\u_rx.$add$src/uart_rx.v:50$515_Y.
+Removed top 23 bits (of 32) from wire uart_echo.$flatten\u_tx.$add$src/uart_tx.v:39$457_Y.
+
+5.14. Executing PEEPOPT pass (run peephole optimizers).
+
+5.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+5.16. Executing SHARE pass (SAT-based resource sharing).
+
+5.17. Executing TECHMAP pass (map to technology primitives).
+
+5.17.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+5.17.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+5.18. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.20. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module uart_echo:
+  creating $macc model for $flatten\u_fifo.$add$src/fifo.v:28$481 ($add).
+  creating $macc model for $flatten\u_fifo.$add$src/fifo.v:30$484 ($add).
+  creating $macc model for $flatten\u_rx.$add$src/uart_rx.v:42$503 ($add).
+  creating $macc model for $flatten\u_rx.$add$src/uart_rx.v:50$515 ($add).
+  creating $macc model for $flatten\u_rx.$neg$src/uart_rx.v:0$507 ($neg).
+  creating $macc model for $flatten\u_tx.$add$src/uart_tx.v:39$457 ($add).
+  creating $macc model for $flatten\u_tx.$add$src/uart_tx.v:47$461 ($add).
+  creating $alu model for $macc $flatten\u_tx.$add$src/uart_tx.v:47$461.
+  creating $alu model for $macc $flatten\u_tx.$add$src/uart_tx.v:39$457.
+  creating $alu model for $macc $flatten\u_rx.$neg$src/uart_rx.v:0$507.
+  creating $alu model for $macc $flatten\u_rx.$add$src/uart_rx.v:50$515.
+  creating $alu model for $macc $flatten\u_rx.$add$src/uart_rx.v:42$503.
+  creating $alu model for $macc $flatten\u_fifo.$add$src/fifo.v:30$484.
+  creating $alu model for $macc $flatten\u_fifo.$add$src/fifo.v:28$481.
+  creating $alu cell for $flatten\u_fifo.$add$src/fifo.v:28$481: $auto$alumacc.cc:495:replace_alu$1362
+  creating $alu cell for $flatten\u_fifo.$add$src/fifo.v:30$484: $auto$alumacc.cc:495:replace_alu$1365
+  creating $alu cell for $flatten\u_rx.$add$src/uart_rx.v:42$503: $auto$alumacc.cc:495:replace_alu$1368
+  creating $alu cell for $flatten\u_rx.$add$src/uart_rx.v:50$515: $auto$alumacc.cc:495:replace_alu$1371
+  creating $alu cell for $flatten\u_rx.$neg$src/uart_rx.v:0$507: $auto$alumacc.cc:495:replace_alu$1374
+  creating $alu cell for $flatten\u_tx.$add$src/uart_tx.v:39$457: $auto$alumacc.cc:495:replace_alu$1377
+  creating $alu cell for $flatten\u_tx.$add$src/uart_tx.v:47$461: $auto$alumacc.cc:495:replace_alu$1380
+  created 7 $alu and 0 $macc cells.
+
+5.21. Executing OPT pass (performing simple optimizations).
+
+5.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.21.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.21.9. Finished OPT passes. (There is nothing left to do.)
+
+5.22. Executing MEMORY pass.
+
+5.22.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.22.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.22.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.22.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.22.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.22.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.22.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.22.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.22.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.23. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.24. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+5.25. Executing TECHMAP pass (map to technology primitives).
+
+5.25.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+5.25.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+5.25.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+5.26. Executing ICE40_BRAMINIT pass.
+
+5.27. Executing OPT pass (performing simple optimizations).
+
+5.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+<suppressed ~18 debug messages>
+
+5.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.27.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.27.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 1 unused cells and 12 unused wires.
+<suppressed ~2 debug messages>
+
+5.27.5. Finished fast OPT passes.
+
+5.28. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5.29. Executing OPT pass (performing simple optimizations).
+
+5.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+5.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.29.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.29.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.29.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.29.9. Finished OPT passes. (There is nothing left to do.)
+
+5.30. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+5.31. Executing TECHMAP pass (map to technology primitives).
+
+5.31.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.31.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+5.31.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$30a6a3eda691e4e16264fbb83b0421b58195fe41\_90_pmux for cells of type $pmux.
+Using template $paramod$025d767fc934a3e7d59a671de523743ebaa07759\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$constmap:9d7c541a436e2c9bb59914d3a53cc61c099f37b0$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:82d13b1faa4b21cb1487e5b4ddefba1164cb15a1$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx'.
+
+5.31.13. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:82d13b1faa4b21cb1487e5b4ddefba1164cb15a1$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1694.
+    dead port 2/2 on $mux $procmux$1688.
+    dead port 2/2 on $mux $procmux$1682.
+Removed 3 multiplexer ports.
+<suppressed ~295 debug messages>
+
+5.31.14. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:82d13b1faa4b21cb1487e5b4ddefba1164cb15a1$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 9 unused wires.
+Using template $paramod$constmap:82d13b1faa4b21cb1487e5b4ddefba1164cb15a1$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_80_ice40_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_80_ice40_alu for cells of type $alu.
+Using template $paramod$75a16668b548c3bac59647e2f0c7dad55b2b94b9\_90_pmux for cells of type $pmux.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_80_ice40_alu for cells of type $alu.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$constmap:ee5af906ae0d3d414c6a0471604c553ef70c8e09$paramod$92adee9538f2381d8e5006822c900eb986d754e8\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+No more expansions possible.
+<suppressed ~440 debug messages>
+
+5.32. Executing OPT pass (performing simple optimizations).
+
+5.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+<suppressed ~412 debug messages>
+
+5.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~471 debug messages>
+Removed a total of 157 cells.
+
+5.32.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.32.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 29 unused cells and 507 unused wires.
+<suppressed ~32 debug messages>
+
+5.32.5. Finished fast OPT passes.
+
+5.33. Executing ICE40_OPT pass (performing simple optimizations).
+
+5.33.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1362.slice[0].carry: CO=\u_fifo.wr_ptr [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1365.slice[0].carry: CO=\u_fifo.rd_ptr [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1368.slice[0].carry: CO=\u_rx.clk_cnt [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1371.slice[0].carry: CO=\u_rx.bit_idx [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1374.slice[0].carry: CO=$auto$alumacc.cc:495:replace_alu$1371.X [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1374.slice[3].carry: CO=$auto$alumacc.cc:495:replace_alu$1374.C [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1377.slice[0].carry: CO=\u_tx.clk_cnt [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) uart_echo.$auto$alumacc.cc:495:replace_alu$1380.slice[0].carry: CO=\u_tx.bit_idx [0]
+
+5.33.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.33.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.33.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.33.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.33.6. Rerunning OPT passes. (Removed registers in this run.)
+
+5.33.7. Running ICE40 specific optimizations.
+
+5.33.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.33.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.33.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.33.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.33.12. Finished OPT passes. (There is nothing left to do.)
+
+5.34. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+5.35. Executing TECHMAP pass (map to technology primitives).
+
+5.35.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+5.35.2. Continuing TECHMAP pass.
+Using template \$_DFFE_PP0P_ for cells of type $_DFFE_PP0P_.
+Using template \$_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template \$_DFF_PP1_ for cells of type $_DFF_PP1_.
+Using template \$_DFF_PP0_ for cells of type $_DFF_PP0_.
+No more expansions possible.
+<suppressed ~219 debug messages>
+
+5.36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.37. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1362.slice[0].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1365.slice[0].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1368.slice[0].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1371.slice[0].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1374.slice[0].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1374.slice[3].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1377.slice[0].carry ($lut).
+Mapping uart_echo.$auto$alumacc.cc:495:replace_alu$1380.slice[0].carry ($lut).
+
+5.38. Executing ICE40_OPT pass (performing simple optimizations).
+
+5.38.1. Running ICE40 specific optimizations.
+
+5.38.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+<suppressed ~189 debug messages>
+
+5.38.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~228 debug messages>
+Removed a total of 76 cells.
+
+5.38.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.38.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 0 unused cells and 1139 unused wires.
+<suppressed ~1 debug messages>
+
+5.38.6. Rerunning OPT passes. (Removed registers in this run.)
+
+5.38.7. Running ICE40 specific optimizations.
+
+5.38.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.38.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.38.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.38.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.38.12. Finished OPT passes. (There is nothing left to do.)
+
+5.39. Executing TECHMAP pass (map to technology primitives).
+
+5.39.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+5.39.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+5.40. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/abc9_model.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_CARRY_WRAPPER'.
+Successfully finished Verilog frontend.
+
+5.41. Executing ABC9 pass.
+
+5.41.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.41.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.41.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module uart_echo.
+Found 0 SCCs.
+
+5.41.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.41.5. Executing PROC pass (convert processes to netlists).
+
+5.41.5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.41.5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+5.41.5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.41.5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.41.5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.41.5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+5.41.5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+5.41.5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.41.5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+5.41.5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.41.5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.41.5.12. Executing OPT_EXPR pass (perform const folding).
+
+5.41.6. Executing TECHMAP pass (map to technology primitives).
+
+5.41.6.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.41.6.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~131 debug messages>
+
+5.41.7. Executing OPT pass (performing simple optimizations).
+
+5.41.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module SB_DFFS.
+Optimizing module SB_DFFR.
+Optimizing module SB_DFFER.
+
+5.41.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\SB_DFFS'.
+Finding identical cells in module `\SB_DFFR'.
+Finding identical cells in module `\SB_DFFER'.
+Removed a total of 0 cells.
+
+5.41.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \SB_DFFS..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \SB_DFFR..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \SB_DFFER..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.41.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \SB_DFFS.
+  Optimizing cells in module \SB_DFFR.
+  Optimizing cells in module \SB_DFFER.
+Performed a total of 0 changes.
+
+5.41.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\SB_DFFS'.
+Finding identical cells in module `\SB_DFFR'.
+Finding identical cells in module `\SB_DFFER'.
+Removed a total of 0 cells.
+
+5.41.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.41.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \SB_DFFS..
+Finding unused cells or wires in module \SB_DFFR..
+Finding unused cells or wires in module \SB_DFFER..
+
+5.41.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module SB_DFFER.
+Optimizing module SB_DFFR.
+Optimizing module SB_DFFS.
+
+5.41.7.9. Finished OPT passes. (There is nothing left to do.)
+
+5.41.8. Executing TECHMAP pass (map to technology primitives).
+
+5.41.8.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/abc9_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/abc9_map.v' to AST representation.
+Successfully finished Verilog frontend.
+
+5.41.8.2. Continuing TECHMAP pass.
+Using template SB_DFFER for cells of type SB_DFFER.
+Using template SB_DFFR for cells of type SB_DFFR.
+Using template SB_DFFS for cells of type SB_DFFS.
+No more expansions possible.
+<suppressed ~74 debug messages>
+
+5.41.9. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/abc9_model.v
+Parsing Verilog input from `/usr/bin/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+5.41.10. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~130 debug messages>
+
+5.41.11. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.41.12. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+5.41.13. Executing TECHMAP pass (map to technology primitives).
+
+5.41.13.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.41.13.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+Using template $paramod\SB_LUT4\LUT_INIT=16'0110100110010110 for cells of type SB_LUT4.
+Using template SB_CARRY for cells of type SB_CARRY.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+No more expansions possible.
+<suppressed ~151 debug messages>
+
+5.41.14. Executing OPT pass (performing simple optimizations).
+
+5.41.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+<suppressed ~4 debug messages>
+
+5.41.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+<suppressed ~29 debug messages>
+Removed a total of 12 cells.
+
+5.41.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.41.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.41.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.41.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.41.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+5.41.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.41.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.41.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_echo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.41.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_echo.
+Performed a total of 0 changes.
+
+5.41.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_echo'.
+Removed a total of 0 cells.
+
+5.41.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.41.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_echo..
+
+5.41.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_echo.
+
+5.41.14.16. Finished OPT passes. (There is nothing left to do.)
+
+5.41.15. Executing AIGMAP pass (map logic to AIG).
+Module uart_echo: replaced 7 cells with 43 new cells, skipped 11 cells.
+  replaced 2 cell types:
+       2 $_OR_
+       5 $_MUX_
+  not replaced 3 cell types:
+       8 $specify2
+       1 $_NOT_
+       2 $_AND_
+
+5.41.16. Executing AIGMAP pass (map logic to AIG).
+Module uart_echo: replaced 304 cells with 1345 new cells, skipped 790 cells.
+  replaced 3 cell types:
+     261 $_OR_
+       5 $_XOR_
+      38 $_MUX_
+  not replaced 12 cell types:
+       3 $scopeinfo
+      88 $_NOT_
+     275 $_AND_
+     128 SB_DFFE
+      13 SB_DFFR
+       4 SB_DFFS
+      52 SB_DFFER
+      30 $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1
+      52 SB_DFFER_$abc9_byp
+      13 SB_DFFR_$abc9_byp
+     128 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000010101
+       4 SB_DFFS_$abc9_byp
+
+5.41.16.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.41.16.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+5.41.16.3. Executing XAIGER backend.
+<suppressed ~208 debug messages>
+Extracted 665 AND gates and 2184 wires from module `uart_echo' to a netlist network with 200 inputs and 222 outputs.
+
+5.41.16.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+5.41.16.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    200/    222  and =     619  lev =   10 (0.75)  mem = 0.02 MB  box = 227  bb = 197
+ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 135 carries.
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    200/    222  and =     749  lev =   10 (0.71)  mem = 0.03 MB  ch =   55  box = 227  bb = 197
+ABC: cst =       0  cls =     53  lit =      55  unused =    1098  proof =     0
+ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 135 carries.
+ABC: + &if -W 250 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   52. Obj =  136. Set =  564. CutMin = no
+ABC: Node =     749.  Ch =    53.  Total mem =    0.27 MB. Peak cut mem =    0.03 MB.
+ABC: P:  Del = 3143.00.  Ar =     272.0.  Edge =      977.  Cut =     3878.  T =     0.00 sec
+ABC: P:  Del = 3143.00.  Ar =     263.0.  Edge =      973.  Cut =     3832.  T =     0.00 sec
+ABC: P:  Del = 3143.00.  Ar =     250.0.  Edge =      822.  Cut =     3893.  T =     0.00 sec
+ABC: F:  Del = 3143.00.  Ar =     240.0.  Edge =      810.  Cut =     2635.  T =     0.00 sec
+ABC: A:  Del = 3143.00.  Ar =     240.0.  Edge =      801.  Cut =     2625.  T =     0.00 sec
+ABC: A:  Del = 3143.00.  Ar =     240.0.  Edge =      801.  Cut =     2624.  T =     0.00 sec
+ABC: Total time =     0.00 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    200/    222  and =     583  lev =    9 (0.70)  mem = 0.02 MB  box = 227  bb = 197
+ABC: Mapping (K=4)  :  lut =    240  edge =     794  lev =    4 (0.36)  Boxes are not in a topological order. Switching to level computation without boxes.
+ABC: levB =    9  mem = 0.01 MB
+ABC: LUT = 240 : 2=62 25.8 %  3=42 17.5 %  4=136 56.7 %  Ave = 3.31
+ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 135 carries.
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.03 seconds, total: 0.03 seconds
+
+5.41.16.6. Executing AIGER frontend.
+<suppressed ~856 debug messages>
+Removed 614 unused cells and 1755 unused wires.
+
+5.41.16.7. Executing ABC9_OPS pass (helper functions for ABC9).
+ABC RESULTS:              $lut cells:      248
+ABC RESULTS:   $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 cells:       30
+ABC RESULTS:   \SB_DFFER_$abc9_byp cells:       52
+ABC RESULTS:   \SB_DFFR_$abc9_byp cells:       13
+ABC RESULTS:   \SB_DFFS_$abc9_byp cells:        4
+ABC RESULTS:           input signals:       88
+ABC RESULTS:          output signals:      171
+Removing temp directory.
+
+5.41.17. Executing TECHMAP pass (map to technology primitives).
+
+5.41.17.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `\$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `\$__ABC9_SCC_BREAKER'.
+Successfully finished Verilog frontend.
+
+5.41.17.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+Using template SB_DFFER_$abc9_byp for cells of type SB_DFFER_$abc9_byp.
+Using template SB_DFFR_$abc9_byp for cells of type SB_DFFR_$abc9_byp.
+Using template SB_DFFS_$abc9_byp for cells of type SB_DFFS_$abc9_byp.
+No more expansions possible.
+<suppressed ~108 debug messages>
+
+5.42. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+5.43. Executing TECHMAP pass (map to technology primitives).
+
+5.43.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+5.43.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 22 unused cells and 3176 unused wires.
+
+5.44. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:      277
+  1-LUT                8
+  2-LUT               68
+  3-LUT               65
+  4-LUT              136
+  with \SB_CARRY    (#0)   23
+  with \SB_CARRY    (#1)   23
+
+Eliminating LUTs.
+Number of LUTs:      277
+  1-LUT                8
+  2-LUT               68
+  3-LUT               65
+  4-LUT              136
+  with \SB_CARRY    (#0)   23
+  with \SB_CARRY    (#1)   23
+
+Combining LUTs.
+Number of LUTs:      267
+  1-LUT                8
+  2-LUT               55
+  3-LUT               61
+  4-LUT              143
+  with \SB_CARRY    (#0)   23
+  with \SB_CARRY    (#1)   23
+
+Eliminated 0 LUTs.
+Combined 10 LUTs.
+<suppressed ~1768 debug messages>
+
+5.45. Executing TECHMAP pass (map to technology primitives).
+
+5.45.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+5.45.2. Continuing TECHMAP pass.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$30305e55a780880b9c824fe3509a4d981acb0f2b\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9\$lut for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8\$lut for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8\$lut for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111\$lut for cells of type $lut.
+Using template $paramod$873c285bdccf0ac2b60d2304ea5cd14bf211d2a6\$lut for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea\$lut for cells of type $lut.
+Using template $paramod$364c9ffbffac467d60dfec81bba4e18476c15602\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod$9d707d218adbd63b6f9a0c79d7ee037306fb6296\$lut for cells of type $lut.
+Using template $paramod$c28a8b7ce0535d090c4cfb52e9c74affd52b110c\$lut for cells of type $lut.
+Using template $paramod$f8f63b209b7230e81958663ff24fef1613156af7\$lut for cells of type $lut.
+Using template $paramod$d6ca727e39f31d51d29072e0f33aa09c65e37336\$lut for cells of type $lut.
+Using template $paramod$a5516fc31d1e552de2435200bb732b4d4ad63a9c\$lut for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f\$lut for cells of type $lut.
+Using template $paramod$8e44661def013b6bf9fe6f8b049ef2c838d749f9\$lut for cells of type $lut.
+Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25\$lut for cells of type $lut.
+Using template $paramod$bba54c1ef87367812b4c15f4aed5ac70773df775\$lut for cells of type $lut.
+Using template $paramod$11ec7271d8e6e5aeaace08c13e4c601f10e31038\$lut for cells of type $lut.
+Using template $paramod$a15fd389a2f54cb7b94707b25934d226e68d9e2e\$lut for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010100 for cells of type $lut.
+Using template $paramod$a59507d273cd827eb6c46c37820d50a1b717efdf\$lut for cells of type $lut.
+Using template $paramod$b80e608920ce9cfa1f5c7d21df7a72954e9b0a70\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d\$lut for cells of type $lut.
+Using template $paramod$15efa44280f2a77bf023b68f95d9df5681d9dd99\$lut for cells of type $lut.
+Using template $paramod$fc318a7df7fe07fd6e06d67fcbc358e9823ea389\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$253532b742d151c01e8e51f153c24d934b8f6185\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$1e66e926164e6462a8179be1078ea3b9daa3e399\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110010 for cells of type $lut.
+Using template $paramod$179512a187da069f3b79ef6612a41e494e7d54b6\$lut for cells of type $lut.
+Using template $paramod$990f0fb2b3d003f8b16e47a6e2203c03f05c2581\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$bd82f76ed4b3f439b2ad2bd7a9a4275675dd8e34\$lut for cells of type $lut.
+Using template $paramod$c0db8f8b81aa2496df7fc609f2c3005b47ee2ccd\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001010 for cells of type $lut.
+Using template $paramod$2ea69c779d6c1b79ac5a87b0d1523c67d5628dba\$lut for cells of type $lut.
+Using template $paramod$fdcae86fcfd036c1880a04306ae771a9d7579c31\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$9e394303e290a474880b56f98766417009256d93\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111001 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010011 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010001 for cells of type $lut.
+Using template $paramod$ececc55fe721b2d80098bfc00a6005f1af14b6e5\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001100 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11000100 for cells of type $lut.
+No more expansions possible.
+<suppressed ~1128 debug messages>
+Removed 0 unused cells and 655 unused wires.
+
+5.46. Executing AUTONAME pass.
+Renamed 7393 objects in module uart_echo (62 iterations).
+<suppressed ~682 debug messages>
+
+5.47. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `uart_echo'. Setting top module to uart_echo.
+
+5.47.1. Analyzing design hierarchy..
+Top module:  \uart_echo
+
+5.47.2. Analyzing design hierarchy..
+Top module:  \uart_echo
+Removed 0 unused modules.
+
+5.48. Printing statistics.
+
+=== uart_echo ===
+
+   Number of wires:                229
+   Number of wire bits:            717
+   Number of public wires:         229
+   Number of public wire bits:     717
+   Number of ports:                  4
+   Number of port bits:              4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                491
+     $scopeinfo                      3
+     SB_CARRY                       24
+     SB_DFFE                       128
+     SB_DFFER                       52
+     SB_DFFR                        13
+     SB_DFFS                         4
+     SB_LUT4                       267
+
+5.49. Executing CHECK pass (checking for obvious problems).
+Checking module uart_echo...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== uart_echo ===
+
+   Number of wires:                229
+   Number of wire bits:            717
+   Number of public wires:         229
+   Number of public wire bits:     717
+   Number of ports:                  4
+   Number of port bits:              4
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                491
+     $scopeinfo                      3
+     SB_CARRY                       24
+     SB_DFFE                       128
+     SB_DFFER                       52
+     SB_DFFR                        13
+     SB_DFFS                         4
+     SB_LUT4                       267
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 0fb75b9ff7, CPU: user 0.48s system 0.00s, MEM: 32.55 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 33% 24x read_verilog (0 sec), 11% 33x opt_expr (0 sec), ...
