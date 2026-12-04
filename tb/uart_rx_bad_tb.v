@@ -72,7 +72,7 @@ module uart_rx_bad_tb;
         // C: glitch 3 clock roi len lai 1, RX khong duoc nhan byte moi
         rx = 1'b0; #(3*CLK_PERIOD);
         rx = 1'b1; #(12*BIT_PERIOD);
-        check_result(2, 8'hA5, 1'b1);          // so byte van la 2
+        check_result(2, 8'hA5, 1'b1);
 
         // D: frame dung sau loi, RX phai hoi phuc
         send_frame(8'h5A, 1'b1);
