@@ -79,3 +79,18 @@ dung sai baud van la +-5% (FAIL o 94 va 106, PASS o 95 va 105).
 Giam do sau tu 16 xuong 4 phan tu giam khoang 48% tong cell. 6 bai test van PASS,
 gom gui don 4 byte lien tiep. Day la ket qua cho kich ban da test, khong chung minh
 do sau 4 du cho moi luong du lieu.
+
+## Tham so cua uart_echo
+
+`uart_echo` co hai tham so: `CLKS_PER_BIT` (mac dinh 434) va `DEPTH_LOG2` (mac dinh 4, FIFO 16 phan tu).
+
+## Anh huong cua do sau FIFO len tai nguyen (uart_echo, Yosys, iCE40)
+
+| Thiet ke | SB_LUT4 | Flip-flop | SB_CARRY | Tong cell |
+|---|---|---|---|---|
+| uart_echo, FIFO 16 phan tu (DEPTH_LOG2 = 4) | 267 | 197 | 24 | 491 |
+| uart_echo, FIFO 4 phan tu (DEPTH_LOG2 = 2) | 137 | 97 | 20 | 257 |
+
+Giam do sau tu 16 xuong 4 phan tu giam khoang 48% tong cell. 6 bai test van PASS,
+gom gui don 4 byte lien tiep. Day la ket qua cho kich ban da test, khong chung minh
+do sau 4 du cho moi luong du lieu.
