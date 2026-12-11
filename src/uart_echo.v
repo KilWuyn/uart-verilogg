@@ -1,5 +1,6 @@
 module uart_echo #(
-    parameter CLKS_PER_BIT = 434
+    parameter CLKS_PER_BIT = 434,
+    parameter DEPTH_LOG2 = 4
 )(
     input  wire clk,
     input  wire rst_n,
@@ -15,7 +16,7 @@ module uart_echo #(
 
     wire send = !empty && !tx_busy;     // TX ranh va FIFO co du lieu
 
-    fifo #(.WIDTH(8), .DEPTH_LOG2(4)) u_fifo (
+    fifo #(.WIDTH(8), .DEPTH_LOG2(DEPTH_LOG2)) u_fifo (
         .clk(clk), .rst_n(rst_n),
         .wr_en(rx_valid && !frame_error), .din(rx_data),
         .rd_en(send), .dout(fifo_dout), .full(full), .empty(empty));

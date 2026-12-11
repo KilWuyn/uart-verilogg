@@ -68,3 +68,14 @@ Lint: verilator --lint-only -Wall (khong co warning)
 Toi uu: thu nho bo dem clk_cnt tu 16 bit xuong 9 bit (du dem toi 433) giam 7 flip-flop
 moi module, giam tong cell 20% (TX) va 23% (RX). Sau toi uu, run.sh van PASS het va
 dung sai baud van la +-5% (FAIL o 94 va 106, PASS o 95 va 105).
+
+## Anh huong cua do sau FIFO len tai nguyen (uart_echo, Yosys, iCE40)
+
+| Thiet ke | SB_LUT4 | Flip-flop | SB_CARRY | Tong cell |
+|---|---|---|---|---|
+| uart_echo, FIFO 16 phan tu (DEPTH_LOG2 = 4) | 267 | 197 | 24 | 491 |
+| uart_echo, FIFO 4 phan tu (DEPTH_LOG2 = 2) | 137 | 97 | 20 | 257 |
+
+Giam do sau tu 16 xuong 4 phan tu giam khoang 48% tong cell. 6 bai test van PASS,
+gom gui don 4 byte lien tiep. Day la ket qua cho kich ban da test, khong chung minh
+do sau 4 du cho moi luong du lieu.
